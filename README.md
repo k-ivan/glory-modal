@@ -76,7 +76,8 @@ new Gmodal(elem, {
   animation: true,
   backdrop: true,
   closeBackdrop: true,
-  keyboard: true
+  keyboard: true,
+  scrollbarGutter: false
 });
 ```
 `elem` (string | HTMLElement)
@@ -96,6 +97,9 @@ new Gmodal(elem, {
 
 `keyboard` (bool)
   Keyboard events
+
+`scrollbarGutter` (bool)
+  Disable the safe padding (padding-right on the body and margin-right on sticky elements) when the modal opens. Turn it on with `scrollbarGutter: true` if you handle the jumping content yourself, for example with `scrollbar-gutter: stable` — otherwise the plugin padding will cause jumps on top of the reserved gutter.
 
 ## Public methods
 Public methods for working with the plugin

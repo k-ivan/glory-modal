@@ -19,7 +19,8 @@ const DEFAULTS = {
   animation: true,
   backdrop: true,
   closeBackdrop: true,
-  keyboard: true
+  keyboard: true,
+  scrollbarGutter: false
 };
 
 const FOCUS_SELECTORS = [
@@ -284,7 +285,9 @@ class Gmodal {
     // if single modal window
     if (this.modalsLength === 1) {
       this._body.classList.remove(CLASSESS.open);
-      this._resetScrollOffset();
+      if (!this._settings.scrollbarGutter) {
+        this._resetScrollOffset();
+      }
     }
     this._modal.style.display = '';
     this._isTransitiong = false;
@@ -325,9 +328,12 @@ class Gmodal {
 
     // if single modal window
     if (!this.modalsLength) {
-      this._hasScrollbar = Util.checkScrollbar();
+      // if the page uses scrollbar-gutter, the safe padding is not needed
+      if (!this._settings.scrollbarGutter) {
+        this._hasScrollbar = Util.checkScrollbar();
+        this._setScrollOffset();
+      }
       this._body.classList.add(CLASSESS.open);
-      this._setScrollOffset();
 
       if (this._settings.backdrop) {
         this._backdrop = this._createBackdrop(this);

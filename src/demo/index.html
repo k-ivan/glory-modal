@@ -10,6 +10,9 @@
       html {
         font-size: 14px;
       }
+      html.has-gutter {
+        scrollbar-gutter: stable;
+      }
       body {
         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Oxygen", "Ubuntu", "Fira Sans", "Droid Sans", "Helvetica Neue", Aria, sans-serif;
         margin: 0;
@@ -222,6 +225,8 @@
             <li><button class="btn" data-trigger="#noanimation">Noanimation</button></li>
             <li><button class="btn" data-trigger="#video">Custom with iframe</button></li>
             <li><button class="btn" data-trigger="#multi">Multi modals</button></li>
+            <li><button class="btn" id="toggle-gutter">Toggle scrollbar-gutter</button></li>
+            <li><button class="btn" data-trigger="#guttermodal">Scrollbar gutter modal</button></li>
           </ul>
         </div>
       </section>
@@ -391,6 +396,27 @@
       </div>
     </div>
 
+    <div class="gmodal" id="guttermodal" role="dialog" aria-labelledby="Scrollbar gutter modal">
+      <div class="gmodal__container">
+        <div class="gmodal__dialog">
+          <div class="gmodal__header">
+            <div class="gmodal__title">Modal with scrollbar-gutter</div>
+            <button type="button" class="gmodal__close" data-gmodal="dismiss">
+              <svg width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6.34 6.34l11.32 11.32m-11.32 0L17.66 6.34"/>
+              </svg>
+            </button>
+          </div>
+          <div class="gmodal__body">
+            This modal is initialized with the `scrollbarGutter: true` option, so the plugin does not set the safe padding. Toggle the "Toggle scrollbar-gutter" button to add or remove `scrollbar-gutter: stable` on the html element and check that the content does not jump when opening and closing this modal.
+          </div>
+          <div class="gmodal__footer">
+            <button data-gmodal="dismiss">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="gmodal" id="confirm" role="dialog" aria-labelledby="confirm">
       <div class="gmodal__container has-center">
         <div class="gmodal__dialog">
@@ -471,6 +497,23 @@
 
     trigger5.addEventListener('click', function() {
       modal5.open();
+    });
+
+    // toggle the scrollbar-gutter on the html element
+    var toggleGutterBtn = document.getElementById('toggle-gutter');
+    toggleGutterBtn.addEventListener('click', function() {
+      document.documentElement.classList.toggle('has-gutter');
+      toggleGutterBtn.classList.toggle('btn-active');
+    });
+
+    var trigger7 = document.querySelector('[data-trigger="#guttermodal"]');
+    var modal7 = new Gmodal(trigger7.getAttribute('data-trigger'), {
+      stickySelectors: ['header'],
+      scrollbarGutter: true
+    });
+
+    trigger7.addEventListener('click', function() {
+      modal7.open();
     });
 
     var trigger6 = document.querySelector('[data-trigger="#multi"]');
