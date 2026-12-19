@@ -32,7 +32,8 @@ body {
   right: 0;
   bottom: 0;
   z-index: 999;
-  overflow-y: scroll;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   -webkit-overflow-scrolling: touch;
   outline: 0;
 

@@ -251,16 +251,16 @@ class Gmodal {
     });
   }
 
-  _adjustModal() {
-    this._scrollbarWidth = Util.getScrollbarWidth();
-    this._modal.style.overflow = 'hidden';
-    this._modal.style.marginRight = `${this._scrollbarWidth}px`;
-  }
+  // _adjustModal() {
+  //   this._scrollbarWidth = Util.getScrollbarWidth();
+  //   this._modal.style.overflow = 'hidden';
+  //   this._modal.style.marginRight = `${this._scrollbarWidth}px`;
+  // }
 
-  _resetAdjustModal() {
-    this._modal.style.overflow = '';
-    this._modal.style.marginRight = '';
-  }
+  // _resetAdjustModal() {
+  //   this._modal.style.overflow = '';
+  //   this._modal.style.marginRight = '';
+  // }
 
   _hideBackdrop() {
     if (!this._backdrop) return;
@@ -373,12 +373,9 @@ class Gmodal {
     };
 
     if (this._settings.animation) {
-      this._adjustModal();
-
       const duration = Util.getTransitionDurationFromElement(this._modalContainer);
 
       Util.onceTransitionEnd(this._modalContainer, this._transitionEndEvent, () => {
-        this._resetAdjustModal();
         opened();
       });
       Util.emulateTransitionEnd(this._modalContainer, duration);
