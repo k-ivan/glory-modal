@@ -282,31 +282,32 @@ class Gmodal {
   }
 
   _hideModal() {
-    // if single modal window
-    if (this.modalsLength === 1) {
-      this._body.classList.remove(CLASSESS.open);
-      if (!this._settings.scrollbarGutter) {
-        this._resetScrollOffset();
-      }
-    }
+    if (!this._modal) return;
+
+    const index = Gmodal.modals.findIndex(m => m.item === this);
+
     this._modal.style.display = '';
+    this._modal.classList.remove(CLASSESS.hidden);
     this._isTransitiong = false;
 
-    if (this.modalsLength) {
-      const { focusEl } = Gmodal.modals[this.modalsLength - 1];
-      setTimeout(() => {
-        // return focus to the document
-        focusEl?.focus();
-      }, 0);
-    }
+    if (index !== -1) {
+      // remove the active modal instance from the array
+      const [{ focusEl }] = Gmodal.modals.splice(index, 1);
+      const wasTop = index === Gmodal.modals.length;
 
-    // remove the last modal instance from the array
-    Gmodal.modals.pop();
-    // if there are still modal instances in the array
-    // display the previous modal
-    if (this.modalsLength) {
-      const modal = Gmodal.modals[this.modalsLength - 1].item;
-      modal.element.classList.remove(CLASSESS.hidden);
+      if (Gmodal.modals.length === 0) {
+        this._body.classList.remove(CLASSESS.open);
+        if (!this._settings.scrollbarGutter) {
+          this._resetScrollOffset();
+        }
+      }
+
+      // if there are still modal instances in the array
+      // display the previous active modal
+      if (wasTop) {
+        Gmodal.modals[index - 1]?.item.element.classList.remove(CLASSESS.hidden);
+        setTimeout(() => focusEl?.focus(), 0);
+      }
     }
 
     // if the method was called from destroy method
@@ -327,7 +328,7 @@ class Gmodal {
     this._focusableSave = document.activeElement;
 
     // if single modal window
-    if (!this.modalsLength) {
+    if (!Gmodal.modals.length) {
       // if the page uses scrollbar-gutter, the safe padding is not needed
       if (!this._settings.scrollbarGutter) {
         this._hasScrollbar = Util.checkScrollbar();
@@ -347,7 +348,7 @@ class Gmodal {
     this._modal.scrollTop = 0;
 
     // if there are modals instances hide the previous ones
-    if (this.modalsLength) {
+    if (Gmodal.modals.length) {
       Gmodal.modals.forEach(modal => {
         modal.item.element.classList.add(CLASSESS.hidden);
       });
@@ -405,15 +406,15 @@ class Gmodal {
   }
 
   static closeAll() {
-    if (!this.modals.length) return;
+    if (!Gmodal.modals.length) return;
     let forceClose = false;
 
     // keep activeFocus and scrolling parameters from the first modal window
-    const { _hasScrollbar } = this.modals[0].item;
+    const { _hasScrollbar } = Gmodal.modals[0].item;
 
     // when all modals are closed, expand our array
     // so that the last instance becomes the first
-    this.modals
+    Gmodal.modals
       .slice()
       .reverse()
       .forEach((modal, index) => {
